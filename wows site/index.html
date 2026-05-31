@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clan Wars - Disponibilite Navires</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">World of Warships</p>
+        <h1>Suivi des navires Clan Wars</h1>
+        <p class="subtitle">
+          Coche ton niveau sur chaque navire. Les modifications sont visibles
+          par tout le clan en direct.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <div class="share-link-block">
+          <span class="share-link-label">Lien du clan</span>
+          <div class="share-link-row">
+            <input id="share-link" type="text" readonly />
+            <button id="copy-link-button" type="button">Copier</button>
+          </div>
+        </div>
+        <div class="live-status-block">
+          <span class="live-dot" id="live-dot"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel controls">
+      <div class="control">
+        <label for="player-focus">Mode joueur</label>
+        <select id="player-focus">
+          <option value="all">Vue complete</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="player-filter">Filtrer un joueur</label>
+        <input id="player-filter" type="text" placeholder="Ex: Zack" />
+      </div>
+      <div class="control">
+        <label for="ship-filter">Filtrer un navire</label>
+        <input id="ship-filter" type="text" placeholder="Ex: Marceau" />
+      </div>
+      <div class="control">
+        <label for="class-filter">Type de navire</label>
+        <select id="class-filter">
+          <option value="all">Tous</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="status-filter">Niveau</label>
+        <select id="status-filter">
+          <option value="all">Tous</option>
+          <option value="mastered">Maitrise</option>
+          <option value="average">Moyen</option>
+          <option value="never_played">Jamais joue</option>
+          <option value="missing_ship">Pas le navire</option>
+          <option value="empty">Non renseigne</option>
+        </select>
+      </div>
+      <div class="control actions-control">
+        <label>Actions rapides</label>
+        <button id="clear-filters-button" type="button">Reinitialiser les filtres</button>
+      </div>
+    </section>
+
+    <section class="panel legend-section">
+      <div class="legend">
+        <span class="badge mastered">Maitrise</span>
+        <span class="badge average">Moyen</span>
+        <span class="badge never_played">Jamais joue</span>
+        <span class="badge missing_ship">Pas le navire</span>
+        <span class="badge empty">Non renseigne</span>
+      </div>
+      <p id="summary-text" class="summary"></p>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-wrapper">
+        <table id="availability-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

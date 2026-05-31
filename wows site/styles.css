@@ -1,0 +1,443 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+button,
+input,
+select,
+label {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.subtitle {
+  max-width: 760px;
+  color: #cbd5e1;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.share-link-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 280px;
+}
+
+.share-link-label {
+  font-size: 12px;
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.share-link-row {
+  display: flex;
+  gap: 8px;
+}
+
+.share-link-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #93c5fd;
+  padding: 10px 12px;
+}
+
+.share-link-row button {
+  white-space: nowrap;
+}
+
+.live-status-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  min-height: 44px;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #94a3b8;
+}
+
+.live-dot.connected {
+  background: #22c55e;
+}
+
+.live-dot.connecting {
+  background: #f59e0b;
+}
+
+.live-dot.error {
+  background: #ef4444;
+}
+
+.panel {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actions-control {
+  justify-content: flex-end;
+}
+
+.control input,
+.control select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.legend-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.badge.mastered {
+  background: #84cc16;
+}
+
+.badge.average {
+  background: #facc15;
+}
+
+.badge.never_played {
+  background: #fb7185;
+}
+
+.badge.missing_ship {
+  background: #cbd5e1;
+}
+
+.badge.empty {
+  background: #64748b;
+  color: #fff;
+}
+
+.summary {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.helper-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.helper-text,
+.save-status {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.save-status {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.setup-panel {
+  border-color: #854d0e;
+  background: #1c1917;
+}
+
+.setup-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.setup-text {
+  margin: 0;
+  color: #fed7aa;
+}
+
+.setup-checklist {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #fed7aa;
+}
+
+.setup-checklist li {
+  margin-bottom: 6px;
+}
+
+.setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.setup-note {
+  margin: 12px 0 0;
+  color: #fed7aa;
+}
+
+.hidden {
+  display: none;
+}
+
+.table-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-height: 75vh;
+}
+
+table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+th,
+td {
+  border: 1px solid #334155;
+  text-align: center;
+}
+
+th.corner {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  min-width: 190px;
+  background: #1e3a8a;
+  color: #fff;
+  padding: 10px 12px;
+}
+
+th.group {
+  background: #374151;
+  color: #f8fafc;
+  font-size: 15px;
+  padding: 8px;
+}
+
+th.ship-name {
+  min-width: 96px;
+  max-width: 96px;
+  height: 160px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 10px 6px;
+  font-size: 14px;
+}
+
+th.ship-name.dd {
+  background: #d4a9a2;
+  color: #111827;
+}
+
+th.ship-name.cruiser {
+  background: #f0d266;
+  color: #111827;
+}
+
+th.ship-name.bb {
+  background: #bfd1ec;
+  color: #111827;
+}
+
+td.player-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 190px;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 700;
+  background: #dbe4ee;
+  color: #111827;
+}
+
+td.status-cell {
+  min-width: 96px;
+  padding: 0;
+}
+
+.status-select {
+  width: 100%;
+  min-width: 96px;
+  border: 0;
+  padding: 8px;
+  font-weight: 700;
+  text-align: left;
+  background: transparent;
+  appearance: none;
+  color: #111827;
+}
+
+.status-select:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: -3px;
+}
+
+.status-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+tr.focused-row td.player-name {
+  background: #bfdbfe;
+}
+
+.status-cell.mastered,
+.status-select.mastered {
+  background: #70ad47;
+}
+
+.status-cell.average,
+.status-select.average {
+  background: #ffd966;
+}
+
+.status-cell.never_played,
+.status-select.never_played {
+  background: #ff4d3a;
+}
+
+.status-cell.missing_ship,
+.status-select.missing_ship {
+  background: #d1d5db;
+}
+
+.status-cell.empty,
+.status-select.empty {
+  background: #f5f5f5;
+}
+
+.row-hidden,
+.col-hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .helper-section {
+    align-items: flex-start;
+  }
+}
